@@ -25,7 +25,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
   const dotsRef = useRef<HTMLDivElement>(null);
   const busyRef = useRef(false);
 
-  const showHint = Boolean(hint) && wrongAttempts >= 3;
+  const showHint = Boolean(hint) && wrongAttempts >= 2;
 
   const length = pin.length;
 
