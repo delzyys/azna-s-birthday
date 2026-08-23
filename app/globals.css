@@ -291,12 +291,6 @@ a {
   justify-content: center;
   gap: 16px;
   background: var(--color-cream);
-  transition: opacity 350ms ease;
-}
-
-.loading-screen[data-closing="true"] {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .loading-screen__icon {

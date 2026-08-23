@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getLenis } from "./lenis-singleton";
 
 type LoadingScreenProps = {
@@ -9,8 +9,6 @@ type LoadingScreenProps = {
 };
 
 export default function LoadingScreen({ onDone, minDuration = 1400 }: LoadingScreenProps) {
-  const [closing, setClosing] = useState(false);
-
   useEffect(() => {
     document.body.style.overflow = "hidden";
     getLenis()?.stop();
@@ -21,16 +19,15 @@ export default function LoadingScreen({ onDone, minDuration = 1400 }: LoadingScr
   }, []);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setClosing(true);
-      window.setTimeout(onDone, 350);
-    }, minDuration);
-
+    // No fade-out of its own anymore — StageTransition (in page.tsx) now
+    // owns the visual exit via a slide, and it needs this screen to still
+    // be fully opaque when that slide starts, not already faded to nothing.
+    const timer = window.setTimeout(onDone, minDuration);
     return () => window.clearTimeout(timer);
   }, [minDuration, onDone]);
 
   return (
-    <div className="loading-screen" data-closing={closing} role="status" aria-live="polite">
+    <div className="loading-screen" role="status" aria-live="polite">
       <span className="loading-screen__icon" aria-hidden="true">
         🎁
       </span>

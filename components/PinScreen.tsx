@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { BackspaceIcon, LockIcon } from "./icons";
 import { getLenis } from "./lenis-singleton";
 import Confetti from "./Confetti";
+import { playKeyTap, playPinSuccess, playPinWrong } from "./sound-effects";
 
 type PinScreenProps = {
   pin: string;
@@ -34,6 +35,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
 
     const entered = digits.join("");
     if (entered === pin) {
+      playPinSuccess();
       setSuccess(true);
       setConfettiTrigger((value) => value + 1);
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,6 +48,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
       }
       window.setTimeout(onUnlock, 1300);
     } else {
+      playPinWrong();
       setError(true);
       setWrongAttempts((count) => count + 1);
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,6 +69,7 @@ export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScree
 
   const pressKey = (key: string) => {
     if (busyRef.current || success) return;
+    playKeyTap();
     if (key === "back") {
       setDigits((current) => current.slice(0, -1));
       return;

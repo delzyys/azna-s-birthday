@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { content } from "@/data/content";
 import { getLenis } from "@/components/lenis-singleton";
+import StageTransition from "@/components/StageTransition";
 import LoadingScreen from "@/components/LoadingScreen";
 import PinScreen from "@/components/PinScreen";
 import IntroScreen from "@/components/IntroScreen";
@@ -49,19 +50,23 @@ export default function Home() {
 
   return (
     <>
-      {stage === "loading" ? <LoadingScreen onDone={handleLoadingDone} /> : null}
+      {stage !== "main" ? (
+        <StageTransition stageKey={stage}>
+          {stage === "loading" ? <LoadingScreen onDone={handleLoadingDone} /> : null}
 
-      {stage === "locked" ? (
-        <PinScreen
-          pin={content.accessPin}
-          partnerName={content.partnerName}
-          hint={content.pinHint}
-          onUnlock={handleUnlock}
-        />
-      ) : null}
+          {stage === "locked" ? (
+            <PinScreen
+              pin={content.accessPin}
+              partnerName={content.partnerName}
+              hint={content.pinHint}
+              onUnlock={handleUnlock}
+            />
+          ) : null}
 
-      {stage === "intro" ? (
-        <IntroScreen partnerName={content.partnerName} onOpened={handleOpened} />
+          {stage === "intro" ? (
+            <IntroScreen partnerName={content.partnerName} onOpened={handleOpened} />
+          ) : null}
+        </StageTransition>
       ) : null}
 
       <main>

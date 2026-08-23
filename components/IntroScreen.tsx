@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { GiftIcon } from "./icons";
 import { getLenis } from "./lenis-singleton";
+import { playGiftOpen } from "./sound-effects";
 
 type IntroScreenProps = {
   partnerName: string;
@@ -88,6 +89,7 @@ export default function IntroScreen({ partnerName, onOpened }: IntroScreenProps)
   const handleOpen = () => {
     if (busyRef.current) return;
     busyRef.current = true;
+    playGiftOpen();
 
     const root = rootRef.current;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
