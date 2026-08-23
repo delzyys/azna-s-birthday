@@ -55,6 +55,13 @@ loveLetterParagraphs: [
 For the timeline, wishes, hug message, and secret message, edit the
 `timeline`, `wishes`, `hugMessage`, and `secretMessage` arrays in the same file.
 
+A few more sections work the same way:
+
+- `reasonsWhy` — a list of short reasons, each becomes one flip card.
+- `distanceParagraphs` — a few paragraphs about the long distance part.
+- `reunionBucketList` — a numbered list of things to do when you meet again.
+- `sweetLines` — random sweet one liners, shown one at a time from a button.
+
 To show a live "X days together" counter (real-time, updates every
 second) in the Timeline section, fill in `relationshipStartDateISO` using
 the `YYYY-MM-DD` format:
@@ -160,10 +167,13 @@ components/
   IntroScreen.tsx          - the "Open your gift" opening screen
   Hero.tsx                 - name, age, date, main photo
   LoveLetter.tsx           - love letter with reveal-on-scroll
+  ReasonsWhy.tsx           - flip cards, a short reason on the back of each
   Gallery.tsx              - photo gallery + Lightbox.tsx (accessible lightbox)
-  Timeline.tsx             - relationship timeline + DaysTogetherCounter.tsx
+  Timeline.tsx             - relationship timeline + DaysTogetherCounter.tsx + NextMeetupCountdown.tsx
+  Distance.tsx             - a note about the long distance part
+  ReunionList.tsx          - numbered list of things to do at the reunion
   Wishes.tsx               - the wish list
-  Surprise.tsx             - virtual hug + secret message + FloatingHearts/Confetti
+  Surprise.tsx             - virtual hug + secret message + sweet line generator + FloatingHearts/Confetti
   Closing.tsx              - closing, "watch again" button, & footer
   MusicPlayer.tsx          - play/pause/mute controls
   PhotoFrame.tsx           - photo frame with a fallback for empty photos

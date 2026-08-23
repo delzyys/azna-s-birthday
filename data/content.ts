@@ -122,11 +122,48 @@ export const content = {
     },
   ] as TimelineEvent[],
 
+  // --- Reasons why (each item becomes one flip card) ---
+  reasonsWhy: [
+    "The way you laugh at your own jokes before you even finish telling them.",
+    "How you check in on me even on your busiest, most tiring days.",
+    "You remember tiny little things I mention once and never bring up again.",
+    "You're kind to people even when you think no one's watching.",
+    "You make far away feel a little less far.",
+    "You're just you, and somehow that's already more than enough.",
+  ] as string[],
+
+  // --- About the distance (each item becomes one short paragraph) ---
+  distanceParagraphs: [
+    "Being far from you isn't easy, Bubul. Some days it's just a text that takes a little longer to send. Other days it's really feeling every kilometer that's between us.",
+    "But distance hasn't shrunk how much I care, it's actually made me notice it more. Every call, every good morning text, every little update about your day means more than you probably know.",
+    "This part is temporary though. This October in Malang isn't just a date on a countdown, it's us finally getting to be in the same room again.",
+  ] as string[],
+
+  // --- When we meet again (bucket list for the reunion) ---
+  reunionBucketList: [
+    "Hug you first before saying anything else.",
+    "Find whatever food you've been wanting to try there.",
+    "Walk around slowly, no rush, just us.",
+    "Take way too many photos we'll never actually post.",
+    "Fall asleep mid conversation because we finally, finally can.",
+  ] as string[],
+
   // --- Surprise interactions ---
   hugMessage:
     "Sending you a warm hug, Bubul. Even from far away, it still feels close.",
   secretButtonLabel: "One more thing",
   secretMessage: "I love you, Bubul, today and every day.",
+  /** Tapping the generator button below shows a random line from this list. */
+  sweetLines: [
+    "You're my favorite notification.",
+    "Distance is just a math problem, my feelings for you aren't.",
+    "If missing you was a sport, I'd have a trophy by now.",
+    "You make ordinary Tuesdays feel like something.",
+    "I'd cross time zones just to hear you laugh.",
+    "You're the best part of my day, every single day.",
+    "Home isn't a place, it's wherever you are.",
+    "Still not tired of you. Never will be.",
+  ] as string[],
 
   // --- Background music ---
   // Put an audio file in public/music/ and fill in the path here, e.g. "/music/song.mp3"

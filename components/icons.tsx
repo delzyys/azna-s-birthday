@@ -136,6 +136,18 @@ export function ReplayIcon({ size = 18, className }: IconProps) {
   );
 }
 
+export function ShuffleIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...base} aria-hidden="true">
+      <path d="M3 6h4.5L15 18h6" />
+      <path d="M17.5 5.5 21 8l-3.5 2.5" />
+      <path d="M3 18h4.5l2.4-3.8" />
+      <path d="M17.5 15.5 21 18l-3.5 2.5" />
+      <path d="M9.9 9.8 7.5 6H3" />
+    </svg>
+  );
+}
+
 export function MusicIcon({ size = 26, className }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" className={className} {...base} aria-hidden="true">

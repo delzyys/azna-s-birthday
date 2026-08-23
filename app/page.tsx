@@ -9,8 +9,11 @@ import PinScreen from "@/components/PinScreen";
 import IntroScreen from "@/components/IntroScreen";
 import Hero from "@/components/Hero";
 import LoveLetter from "@/components/LoveLetter";
+import ReasonsWhy from "@/components/ReasonsWhy";
 import Gallery from "@/components/Gallery";
 import Timeline from "@/components/Timeline";
+import Distance from "@/components/Distance";
+import ReunionList from "@/components/ReunionList";
 import Wishes from "@/components/Wishes";
 import Surprise from "@/components/Surprise";
 import Closing from "@/components/Closing";
@@ -83,6 +86,8 @@ export default function Home() {
           paragraphs={content.loveLetterParagraphs}
         />
 
+        <ReasonsWhy partnerName={content.partnerName} reasons={content.reasonsWhy} />
+
         <Gallery photos={content.galleryPhotos} />
 
         <Timeline
@@ -93,12 +98,21 @@ export default function Home() {
           nextMeetupWhenLabel={content.nextMeetupWhenLabel}
         />
 
+        <Distance
+          paragraphs={content.distanceParagraphs}
+          nextMeetupLocation={content.nextMeetupLocation}
+          nextMeetupWhenLabel={content.nextMeetupWhenLabel}
+        />
+
+        <ReunionList items={content.reunionBucketList} location={content.nextMeetupLocation} />
+
         <Wishes intro={content.wishesIntro} partnerName={content.partnerName} wishes={content.wishes} />
 
         <Surprise
           hugMessage={content.hugMessage}
           secretButtonLabel={content.secretButtonLabel}
           secretMessage={content.secretMessage}
+          sweetLines={content.sweetLines}
         />
 
         <Closing
