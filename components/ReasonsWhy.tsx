@@ -4,6 +4,7 @@ import { useState } from "react";
 import Reveal from "./Reveal";
 import KineticText from "./KineticText";
 import { HeartIcon } from "./icons";
+import { playCardFlip } from "./sound-effects";
 
 type ReasonsWhyProps = {
   partnerName: string;
@@ -14,6 +15,7 @@ export default function ReasonsWhy({ partnerName, reasons }: ReasonsWhyProps) {
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
 
   const toggle = (index: number) => {
+    playCardFlip();
     setFlipped((current) => {
       const next = new Set(current);
       if (next.has(index)) {

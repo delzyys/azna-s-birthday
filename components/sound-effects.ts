@@ -69,6 +69,26 @@ export function playPinSuccess() {
   tone(ctx, 783.99, t + 0.2, 0.24, "sine", 0.14); // G5
 }
 
+/** A quick soft whoosh for flipping a "reason" card over. */
+export function playCardFlip() {
+  const ctx = getContext();
+  if (!ctx) return;
+  const t = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(500, t);
+  osc.frequency.exponentialRampToValueAtTime(760, t + 0.09);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.13);
+}
+
 /** A magical little "pop + sparkle" for clicking the gift box open. */
 export function playGiftOpen() {
   const ctx = getContext();
