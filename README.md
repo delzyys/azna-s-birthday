@@ -83,6 +83,12 @@ closingPhoto: { src: "/photos/closing.jpg", alt: "Closing photo", caption: "" },
 If `src` is left empty (`""`) or the file can't be found, the site
 automatically shows a tidy empty photo frame instead of a broken image.
 
+**Videos work too.** Any of these slots (`heroPhoto`, `closingPhoto`, or a
+`galleryPhotos` entry) can point at a video file instead — just use a
+`.mp4`/`.webm`/`.mov`/`.m4v` path (e.g. `src: "/photos/hero.mp4"`) and it
+automatically plays as a looping, muted "living photo" in the same frame,
+pausing on its own for visitors with reduced motion enabled.
+
 ## 4. Adding background music
 
 1. Save an audio file (mp3/ogg) into the [public/music/](public/music/) folder, e.g. `public/music/song.mp3`.
@@ -121,9 +127,10 @@ accessPin: "1402", // e.g. a meaningful date, like Feb 14th
 ```
 
 Leave it as `""` (the default) to skip the lock screen entirely and go
-straight from loading to the "Open your gift" screen. Once someone
-enters the correct code, that device remembers it (via `localStorage`)
-so they won't be asked again on that browser.
+straight from loading to the "Open your gift" screen. Nothing is
+remembered across visits — every time the page is opened fresh (a new
+visit or a reload), it asks for the code again. Cracking it also sets
+off a big confetti shower before unlocking 🎉.
 
 ## 7. How it looks when shared as a link (Open Graph) & favicon
 

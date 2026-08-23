@@ -8,7 +8,7 @@ export const contentType = "image/png";
 const dots: Array<{ top: number; left: number; size: number; color: string }> = [
   { top: 40, left: 60, size: 46, color: "#ff6f59" },
   { top: 90, left: 1080, size: 34, color: "#2fbfb0" },
-  { top: 520, left: 1120, size: 40, color: "#ffc93c" },
+  { top: 520, left: 1120, size: 40, color: "#ffe2a0" },
   { top: 540, left: 40, size: 32, color: "#ff4c81" },
   { top: 30, left: 560, size: 22, color: "#2fbfb0" },
   { top: 560, left: 620, size: 22, color: "#ff6f59" },

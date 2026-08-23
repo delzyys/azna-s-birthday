@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "./Reveal";
 import DaysTogetherCounter from "./DaysTogetherCounter";
+import NextMeetupCountdown from "./NextMeetupCountdown";
 import KineticText from "./KineticText";
 import type { TimelineEvent } from "@/data/content";
 
@@ -15,9 +16,18 @@ if (typeof window !== "undefined") {
 type TimelineProps = {
   events: TimelineEvent[];
   relationshipStartDateISO: string;
+  nextMeetupDateISO: string;
+  nextMeetupLocation: string;
+  nextMeetupWhenLabel: string;
 };
 
-export default function Timeline({ events, relationshipStartDateISO }: TimelineProps) {
+export default function Timeline({
+  events,
+  relationshipStartDateISO,
+  nextMeetupDateISO,
+  nextMeetupLocation,
+  nextMeetupWhenLabel,
+}: TimelineProps) {
   const listRef = useRef<HTMLOListElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
@@ -77,6 +87,14 @@ export default function Timeline({ events, relationshipStartDateISO }: TimelineP
 
       <Reveal as="div" variant="pop" className="days-counter-wrap">
         <DaysTogetherCounter startDateISO={relationshipStartDateISO} />
+      </Reveal>
+
+      <Reveal as="div" variant="pop" delay={100} className="days-counter-wrap">
+        <NextMeetupCountdown
+          targetDateISO={nextMeetupDateISO}
+          location={nextMeetupLocation}
+          whenLabel={nextMeetupWhenLabel}
+        />
       </Reveal>
 
       <div className="timeline-track">

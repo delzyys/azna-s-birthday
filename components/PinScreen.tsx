@@ -4,21 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { BackspaceIcon, LockIcon } from "./icons";
 import { getLenis } from "./lenis-singleton";
+import Confetti from "./Confetti";
 
 type PinScreenProps = {
   pin: string;
   partnerName: string;
+  hint?: string;
   onUnlock: () => void;
 };
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "back"];
 
-export default function PinScreen({ pin, partnerName, onUnlock }: PinScreenProps) {
+export default function PinScreen({ pin, partnerName, hint, onUnlock }: PinScreenProps) {
   const [digits, setDigits] = useState<string[]>([]);
   const [error, setError] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [confettiTrigger, setConfettiTrigger] = useState(0);
+  const [wrongAttempts, setWrongAttempts] = useState(0);
   const dotsRef = useRef<HTMLDivElement>(null);
   const busyRef = useRef(false);
+
+  const showHint = Boolean(hint) && wrongAttempts >= 3;
 
   const length = pin.length;
 
@@ -29,9 +35,19 @@ export default function PinScreen({ pin, partnerName, onUnlock }: PinScreenProps
     const entered = digits.join("");
     if (entered === pin) {
       setSuccess(true);
-      window.setTimeout(onUnlock, 550);
+      setConfettiTrigger((value) => value + 1);
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (dotsRef.current && !prefersReduced) {
+        gsap.fromTo(
+          dotsRef.current,
+          { scale: 0.85 },
+          { scale: 1, duration: 0.6, ease: "elastic.out(1, 0.45)" }
+        );
+      }
+      window.setTimeout(onUnlock, 1300);
     } else {
       setError(true);
+      setWrongAttempts((count) => count + 1);
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (dotsRef.current && !prefersReduced) {
         gsap.fromTo(
@@ -84,6 +100,7 @@ export default function PinScreen({ pin, partnerName, onUnlock }: PinScreenProps
       <LockIcon size={30} className="pin-screen__lock" />
       <h1 className="pin-screen__title">A little something for {partnerName}</h1>
       <p className="pin-screen__subtitle">Enter the code to unlock it 💛</p>
+      {showHint ? <p className="pin-screen__hint">{hint}</p> : null}
 
       <div
         className={`pin-screen__dots ${error ? "pin-screen__dots--error" : ""} ${
@@ -98,7 +115,7 @@ export default function PinScreen({ pin, partnerName, onUnlock }: PinScreenProps
       </div>
 
       <p className="pin-screen__error" role="status">
-        {error ? "That's not quite it — try again." : " "}
+        {error ? "That's not quite it, try again." : success ? "Unlocked! 🎉" : " "}
       </p>
 
       <div className="pin-screen__keypad">
@@ -118,6 +135,8 @@ export default function PinScreen({ pin, partnerName, onUnlock }: PinScreenProps
           )
         )}
       </div>
+
+      <Confetti trigger={confettiTrigger} big />
     </div>
   );
 }

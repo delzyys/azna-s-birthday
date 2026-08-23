@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { content } from "@/data/content";
 import { getLenis } from "@/components/lenis-singleton";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -15,34 +15,30 @@ import Surprise from "@/components/Surprise";
 import Closing from "@/components/Closing";
 import MusicPlayer from "@/components/MusicPlayer";
 
-const UNLOCK_STORAGE_KEY = "birthday-site-unlocked";
-
 type Stage = "loading" | "locked" | "intro" | "main";
 
 export default function Home() {
   const [stage, setStage] = useState<Stage>("loading");
-  const nextAfterLoading = useRef<"locked" | "intro">("intro");
-
-  useEffect(() => {
-    if (!content.accessPin) {
-      nextAfterLoading.current = "intro";
-      return;
-    }
-    const alreadyUnlocked = window.localStorage.getItem(UNLOCK_STORAGE_KEY) === "true";
-    nextAfterLoading.current = alreadyUnlocked ? "intro" : "locked";
-  }, []);
+  const [showMusicHint, setShowMusicHint] = useState(false);
+  // Every fresh page load re-asks for the PIN when one is set — nothing is
+  // remembered across visits, so re-opening the link always shows the lock
+  // screen again instead of skipping straight to "Open your gift".
+  const nextAfterLoading = useRef<"locked" | "intro">(content.accessPin ? "locked" : "intro");
 
   const handleLoadingDone = () => setStage(nextAfterLoading.current);
 
   const handleUnlock = () => {
-    window.localStorage.setItem(UNLOCK_STORAGE_KEY, "true");
     setStage("intro");
   };
 
-  const handleOpened = () => setStage("main");
+  const handleOpened = () => {
+    setStage("main");
+    setShowMusicHint(true);
+  };
 
   const handleReplay = () => {
     setStage("intro");
+    setShowMusicHint(false);
     const lenis = getLenis();
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
@@ -56,7 +52,12 @@ export default function Home() {
       {stage === "loading" ? <LoadingScreen onDone={handleLoadingDone} /> : null}
 
       {stage === "locked" ? (
-        <PinScreen pin={content.accessPin} partnerName={content.partnerName} onUnlock={handleUnlock} />
+        <PinScreen
+          pin={content.accessPin}
+          partnerName={content.partnerName}
+          hint={content.pinHint}
+          onUnlock={handleUnlock}
+        />
       ) : null}
 
       {stage === "intro" ? (
@@ -79,7 +80,13 @@ export default function Home() {
 
         <Gallery photos={content.galleryPhotos} />
 
-        <Timeline events={content.timeline} relationshipStartDateISO={content.relationshipStartDateISO} />
+        <Timeline
+          events={content.timeline}
+          relationshipStartDateISO={content.relationshipStartDateISO}
+          nextMeetupDateISO={content.nextMeetupDateISO}
+          nextMeetupLocation={content.nextMeetupLocation}
+          nextMeetupWhenLabel={content.nextMeetupWhenLabel}
+        />
 
         <Wishes intro={content.wishesIntro} partnerName={content.partnerName} wishes={content.wishes} />
 
@@ -97,7 +104,7 @@ export default function Home() {
         />
       </main>
 
-      <MusicPlayer songUrl={content.songUrl} songTitle={content.songTitle} />
+      <MusicPlayer songUrl={content.songUrl} songTitle={content.songTitle} showHint={showMusicHint} />
     </>
   );
 }

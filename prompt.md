@@ -6,11 +6,11 @@ Buat sebuah website ulang tahun yang romantis, personal, hangat, dan elegan untu
 
 Gunakan data berikut sebagai placeholder yang mudah diedit:
 
-- Nama pacar: `[NAMA PACAR]`
-- Nama pengirim: `[NAMAMU]`
-- Usia: `[USIA]`
-- Tanggal ulang tahun: `[TANGGAL ULANG TAHUN]`
-- Tanggal mulai hubungan: `[TANGGAL JADIAN]`
+- Nama pacar: `Jani Sayang Rinjani (bubul)`
+- Nama pengirim: `Ihzra Fahrullizian (dudut)`
+- Usia: `21`
+- Tanggal ulang tahun: `24 Agustus 2005`
+- Tanggal mulai hubungan: `28 Juni 2026`
 - Pesan utama: `[TULIS PESAN ULANG TAHUN YANG PERSONAL]`
 - Harapan untuknya: `[TULIS HARAPAN DAN DOA]`
 - Daftar foto: `[FOTO 1]`, `[FOTO 2]`, `[FOTO 3]`, `[FOTO 4]`
