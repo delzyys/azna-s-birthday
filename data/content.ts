@@ -136,7 +136,7 @@ export const content = {
   distanceParagraphs: [
     "Being far from you isn't easy, Bubul. Some days it's just a text that takes a little longer to send. Other days it's really feeling every kilometer that's between us.",
     "But distance hasn't shrunk how much I care, it's actually made me notice it more. Every call, every good morning text, every little update about your day means more than you probably know.",
-    "This part is temporary though. This October in Malang isn't just a date on a countdown, it's us finally getting to be in the same room again.",
+    "This part is temporary though. This October in Malang isn't just a date on a countdown, it's us finally getting to be in the same place again.",
   ] as string[],
 
   // --- When we meet again (bucket list for the reunion) ---
@@ -145,7 +145,7 @@ export const content = {
     "Find whatever food you've been wanting to try there.",
     "Walk around slowly, no rush, just us.",
     "Take way too many photos we'll never actually post.",
-    "Fall asleep mid conversation because we finally, finally can.",
+    "Just sit somewhere quiet together and not have to say goodbye at the end.",
   ] as string[],
 
   // --- Surprise interactions ---
