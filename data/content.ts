@@ -127,12 +127,12 @@ export const content = {
       caption: "we both against familymart matcha ahahah",
     },
      {
-      src: "/photos/gacoan date.jpeg",
+      src: "/photos/gacoan date (2).jpeg",
       alt: "mau piknik lagi deh -Azna",
       caption: "mau piknik lagi deh -Azna",
     },
      {
-      src: "/photos/gacoan date (2).jpeg",
+      src: "/photos/gacoan date.jpeg",
       alt: "Gacoan date!!",
       caption: "Gacoan date!!",
     },
@@ -142,12 +142,12 @@ export const content = {
       caption: "Our first Private Cinema Date, it was...AMAZING",
     },
      {
-      src: "/photos/library date.jpeg",
+      src: "/photos/library date (2).jpeg",
       alt: "Azna bareng Gibran?!",
       caption: "Azna bareng Gibran?!",
     },
      {
-      src: "/photos/library date (2).jpeg",
+      src: "/photos/library date.jpeg",
       alt: "LRT date 💏",
       caption: "LRT date 💏",
     },
