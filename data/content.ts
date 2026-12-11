@@ -6,7 +6,7 @@
 
 export type Photo = {
   /** Path to a photo file inside /public, e.g. "/photos/1.jpg". Leave "" if there's no photo yet. */
-  src: "/photos/azna maba.jpg";
+  src: string;
   alt: string;
   caption: string;
 };
@@ -71,13 +71,13 @@ export const content = {
 
   // --- Photos ---
   heroPhoto: {
-    src: "/photos/azna kecil.jpg",
-    alt: "Ihzra and Jani smiling together",
+    src: "/photos/azna maba.jpg",
+    alt: "",
     caption: "",
   } as Photo,
   closingPhoto: {
-    src: "/photos/1.jpeg",
-    alt: "A warm closing photo",
+    src: "/photos/azna mirror.jpeg",
+    alt: "iconic photonya azna",
     caption: "",
   } as Photo,
   galleryPhotos: [
@@ -229,7 +229,7 @@ export const content = {
   // the audio file itself, not a YouTube/Spotify/Apple Music page. A page
   // link (like music.youtube.com/watch?v=...) will not play; the <audio>
   // tag can only stream an actual .mp3/.ogg/.wav file.
-  songUrl: "/music/mari berceritamp3" as string,
+  songUrl: "/music/Mari Bercerita (feat. Ichamalia).mp3" as string,
   songTitle: "Mari Bercerita (feat. Ichamalia)",
 };
 
