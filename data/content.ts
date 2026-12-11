@@ -71,12 +71,12 @@ export const content = {
 
   // --- Photos ---
   heroPhoto: {
-    src: "/photos/azna maba.jpg",
+    src: "/photos/azna maba.jpeg",
     alt: "",
     caption: "",
   } as Photo,
   closingPhoto: {
-    src: "/photos/azna mirror.jpeg",
+    src: "/photos/azna mirror.jpg",
     alt: "iconic photonya azna",
     caption: "",
   } as Photo,
