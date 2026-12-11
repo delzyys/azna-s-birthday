@@ -6,9 +6,9 @@
 
 export type Photo = {
   /** Path to a photo file inside /public, e.g. "/photos/1.jpg". Leave "" if there's no photo yet. */
-  src: string;
-  alt: string;
-  caption: string;
+  src: "/photos/azna maba.jpg";
+  alt: "1";
+  caption: "2";
 };
 
 export type TimelineEvent = {
