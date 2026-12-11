@@ -18,17 +18,17 @@ export type TimelineEvent = {
 
 export const content = {
   // --- Identity ---
-  partnerName: "Jani Sayang",
-  senderName: "Ihzra",
-  age: "21",
-  birthdayDate: "August 24",
-  relationshipStartDate: "June 28, 2025",
+  partnerName: "Aznaidza Arvinazela Hartanto Binti Ari Hartanto",
+  senderName: "Fidel Adhi",
+  age: "19",
+  birthdayDate: "December 11",
+  relationshipStartDate: "December 12, 2025",
   /**
    * The anniversary date in ISO format "YYYY-MM-DD", used to compute the
    * live "days together" counter automatically and in real time.
    * Leave "" if you don't want to show this counter.
    */
-  relationshipStartDateISO: "2025-06-28" as string,
+  relationshipStartDateISO: "2025-12-12" as string,
 
   /**
    * Optional countdown to when you'll next see each other in person, shown
@@ -37,9 +37,9 @@ export const content = {
    * pretending to know a precise date. Leave nextMeetupDateISO as "" to
    * hide this countdown entirely.
    */
-  nextMeetupDateISO: "2026-10-01" as string,
-  nextMeetupLocation: "Malang",
-  nextMeetupWhenLabel: "This October",
+  nextMeetupDateISO: "2026-12-17" as string,
+  nextMeetupLocation: "Bekasi",
+  nextMeetupWhenLabel: "This December",
 
   /**
    * Optional PIN code (any number of digits). When set, visitors must enter
@@ -47,26 +47,26 @@ export const content = {
    * sure only the right person opens it. Leave "" to skip the PIN screen
    * entirely.
    */
-  accessPin: "280625" as string,
+  accessPin: "061225" as string,
   /** Optional hint shown on the lock screen to help them guess the PIN. Leave "" to hide it. */
-  pinHint: "Hint: the day we first met 💛",
+  pinHint: "Hint: Hari pertama kita ketemuan 💛",
 
   // --- Love letter (each item becomes one short paragraph) ---
   loveLetterParagraphs: [
-    "Bubul, happy birthday. I've read this sentence back about ten times now trying to make it sound big enough for what I actually feel, and it never quite gets there so I'll just say it plainly instead.",
-    "I'm so glad you exist. Not in a poetic, greeting-card way I mean it literally. Out of every timeline where we never meet, I somehow ended up in the one where I get to know you, and I don't take that for granted.",
-    "You have this way of making ordinary days feel like they mattered. A random text, a dumb joke, just you existing in my day. I notice it every time, even when I don't say so.",
-    "So today is about you. Every bit of it. I hope it's as soft and good to you as you are to everyone around you, and I hope you know today and every other day that you're loved. A lot. By me, Dudut.",
+    "Bibup, my sugarcane, my chef ajuna, my therapist certified, my kodok juma, my bini gweh, HAPPY BIRTHDAY!!!, its been a journey selama setahun kamu survive dan tetap bertahan sampai di titik umur kamu sekarang, UDAH 19 BEJIR",
+    "Semoga semua kerja keras kamu, jerih payah kamu, semua tangis kamu berubah jadi saldo ATM ya, AHAHAHAH, semoga jadi berkah buat diri kamu sendiri dan orang terdekat kamu",
+    "Kamu perfect in every angle, ur eyes, ur smile, ur cheeks, ur personality, ur knowledge, literally everything woilah cik, semoga selama setahun ini ada pelajaran yang kamu ambil dan tanam itu lagi serta kamu rawat itu sampai tahun depan lagi okay?",
+    "So today is about you. every bit of it. kurang kurangin overthinkingnya, kurang kurangin jajannya, kurang kurangin marahnya biar stress level kamu ga naik turun setiap hari okayy, jaga kesehatan, panjang umur until we married and enjoy life okay? from ur lovely man, fidel",
   ] as string[],
 
   // --- Wishes & prayers ---
-  wishesIntro: "A few things I keep hoping for you, Bubul:",
+  wishesIntro: "Harapan dan doa untuk Azna di tahun berikutnya",
   wishes: [
-    "May you always be healthy and happy.",
-    "May all your dreams come true, one by one.",
-    "May you always be surrounded by people who love you.",
-    "May we keep finding reasons to smile together.",
-    "May 21 be the year everything you've worked quietly for starts falling into place.",
+    "Semoga sehat dan bahagia",
+    "Semoga segala impian dapat terwujud satu persatu",
+    "Semoga kamu dicintai oleh orang disekitar kamu",
+    "Semoga kamu menemukan alasan untuk tersenyum setiap hari (best medicine btw)",
+    "Semoga kedepannya kamu bisa bertanggung jawab atas angka di umurmu, AMIIIIINNN ",
   ] as string[],
 
   // --- Photos ---
@@ -105,7 +105,7 @@ export const content = {
 
   // --- Relationship timeline ---
   timeline: [
-    { date: "June 28, 2025", description: "The start of our story" },
+    { date: "December 12, 2025", description: "The start of our story" },
     {
       date: "Somewhere in between",
       description:
