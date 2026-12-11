@@ -127,12 +127,12 @@ export const content = {
       caption: "we both against familymart matcha ahahah",
     },
      {
-      src: "/photos/gacoan date (2).jpeg",
+      src: "/photos/gacoan date.jpeg",
       alt: "mau piknik lagi deh -Azna",
       caption: "mau piknik lagi deh -Azna",
     },
      {
-      src: "/photos/gacoan date.jpeg",
+      src: "/photos/gacoan date (2).jpeg",
       alt: "Gacoan date!!",
       caption: "Gacoan date!!",
     },
