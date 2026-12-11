@@ -7,8 +7,8 @@
 export type Photo = {
   /** Path to a photo file inside /public, e.g. "/photos/1.jpg". Leave "" if there's no photo yet. */
   src: "/photos/azna maba.jpg";
-  alt: "1";
-  caption: "2";
+  alt: string;
+  caption: string;
 };
 
 export type TimelineEvent = {
@@ -71,7 +71,7 @@ export const content = {
 
   // --- Photos ---
   heroPhoto: {
-    src: "/photos/7.mp4",
+    src: "/photos/azna kecil.jpg",
     alt: "Ihzra and Jani smiling together",
     caption: "",
   } as Photo,
@@ -82,87 +82,145 @@ export const content = {
   } as Photo,
   galleryPhotos: [
     {
-      src: "/photos/5.jpeg",
-      alt: "Little her, long before us",
-      caption: "Little her, long before us",
+      src: "/photos/azna kecil.jpg",
+      alt: "Little Azna, long before us",
+      caption: "Little Azna, long before us",
     },
     {
-      src: "/photos/3.jpeg",
-      alt: "The first flowers I ever gave you",
-      caption: "The first flowers I ever gave you",
+      src: "/photos/azna tidur.jpeg",
+      alt: "momen webcam laptop masih bener",
+      caption: "momen webcam laptop masih bener",
     },
     {
-      src: "/photos/4.jpeg",
-      alt: "A moment I never want to forget",
-      caption: "A moment I never want to forget",
+      src: "/photos/first met.jpeg",
+      alt: "baru kenal udh kihh kihh aja",
+      caption: "baru kenal udh kihh kihh aja",
     },
     {
-      src: "/photos/2.jpeg",
-      alt: "Just us, being us",
-      caption: "Just us, being us",
+      src: "/photos/date 1 (2).jpeg",
+      alt: "our awkward first date ahahah",
+      caption: "our awkward first date ahahah",
+    },
+    {
+      src: "/photos/date 1.jpeg",
+      alt: "our first photo booth!",
+      caption: "our first photo booth!",
+    },
+    {
+      src: "/photos/date 3.jpeg",
+      alt: "Azna my capiii, moooo..!!",
+      caption: "Azna my capiii, moooo..!!",
+    },
+    {
+      src: "/photos/date 3 (2).jpeg",
+      alt: "Azna my bunniiii",
+      caption: "Azna my bunniiii",
+    },
+     {
+      src: "/photos/date 3 (3).jpeg",
+      alt: "eskrim mixuee!! azna fav wajib pake cone",
+      caption: "eskrim mixuee!! azna fav wajib pake cone",
+    },
+     {
+      src: "/photos/family mart date.jpeg",
+      alt: "we both against familymart matcha ahahah",
+      caption: "we both against familymart matcha ahahah",
+    },
+     {
+      src: "/photos/gacoan date (2).jpeg",
+      alt: "mau piknik lagi deh -Azna",
+      caption: "mau piknik lagi deh -Azna",
+    },
+     {
+      src: "/photos/gacoan date.jpeg",
+      alt: "Gacoan date!!",
+      caption: "Gacoan date!!",
+    },
+     {
+      src: "/photos/priv cinema date.jpeg",
+      alt: "Our first Private Cinema Date, it was...AMAZING",
+      caption: "Our first Private Cinema Date, it was...AMAZING",
+    },
+     {
+      src: "/photos/library date.jpeg",
+      alt: "Azna bareng Gibran?!",
+      caption: "Azna bareng Gibran?!",
+    },
+     {
+      src: "/photos/library date (2).jpeg",
+      alt: "LRT date 💏",
+      caption: "LRT date 💏",
+    },
+     {
+      src: "/photos/say no.jpeg",
+      alt: "AHAHAHAHAHHA",
+      caption: "AHAHAHAHAHHA",
+    },
+     {
+      src: "/photos/the nuruls azna.jpeg",
+      alt: "Azna versi the nuruls",
+      caption: "Azna versi the nuruls",
     },
   ] as Photo[],
 
   // --- Relationship timeline ---
   timeline: [
-    { date: "December 12, 2025", description: "The start of our story" },
+    { date: "December 06, 2025", description: "Awal kita ketemu" },
     {
-      date: "Somewhere in between",
+      date: "December 12, 2025",
       description:
-        "Countless small moments that made me fall for you more than the last",
+        "She said YES!",
     },
     {
       date: "Every day since",
       description:
-        "Learning what it means to actually love someone, one ordinary day at a time",
+        "Ngelewatin berbagai fase bersama, jujur kita gonjang ganjing",
     },
     {
       date: "Today",
-      description: "Still so many stories left for us to write together",
+      description: "Still here with my favorite person",
     },
   ] as TimelineEvent[],
 
   // --- Reasons why (each item becomes one flip card) ---
   reasonsWhy: [
-    "The way you laugh at your own jokes before you even finish telling them.",
-    "How you check in on me even on your busiest, most tiring days.",
-    "You remember tiny little things I mention once and never bring up again.",
-    "You're kind to people even when you think no one's watching.",
-    "You make far away feel a little less far.",
-    "You're just you, and somehow that's already more than enough.",
+    "Cara kamu ketawa, menangis, marah, tidur, cemberut",
+    "Cara kamu support aku di berbagai kondisi",
+    "Cara kamu memperlakukan orang lain dengan sangat amat baik",
+    "Kamu buat hubungan LDR ini kerasa lebih dekat",
+    "Azna just being azna, jangan pernah jadi orang lain ya :)",
+    "Azna yang selalu cukup (my favorite)",
   ] as string[],
 
   // --- About the distance (each item becomes one short paragraph) ---
   distanceParagraphs: [
-    "Being far from you isn't easy, Bubul. Some days it's just a text that takes a little longer to send. Other days it's really feeling every kilometer that's between us.",
-    "But distance hasn't shrunk how much I care, it's actually made me notice it more. Every call, every good morning text, every little update about your day means more than you probably know.",
-    "This part is temporary though. This October in Malang isn't just a date on a countdown, it's us finally getting to be in the same place again.",
+    "Being far from you isn't easy, Bibup. kita terpisah paling jauh saat kamu ke palembang, 600 km, even saat kita paling terdekat itu sekitar 30km, jarak bukan halangan buat mengukur intensitas kita untuk saling mencintai, yang terpenting (Azna) orangnya",
+    "Setiap chat, telefon, ucapan selamat pagi, pap, itu sangat teramat membuat hari aku menjadi lebih lega, bahwa aku punya kamu, begitupun sebaliknya",
+    "Selama penantian setahun ini semoga kita bisa rayakan dengan seromantis mungkin di tanggal 17 desember nanti",
   ] as string[],
 
   // --- When we meet again (bucket list for the reunion) ---
   reunionBucketList: [
-    "Hug you first before saying anything else.",
-    "Find whatever food you've been wanting to try there.",
-    "Walk around slowly, no rush, just us.",
-    "Take way too many photos we'll never actually post.",
-    "Just sit somewhere quiet together and not have to say goodbye at the end.",
+    "Peluk kamu",
+    "Makan di tempat yang kamu mau",
+    "Jalan jalan santai di sekitar bekasi",
+    "Take foto sebanyak banyaknya karna ini momen spesial",
+    "Duduk di kursi kayak momen kita habis naik LRT makan bekel hehe",
   ] as string[],
 
   // --- Surprise interactions ---
   hugMessage:
-    "Sending you a warm hug, Bubul. Even from far away, it still feels close.",
+    "Sending you a warm hug, Bibup. Even from far away, it still feels close.",
   secretButtonLabel: "One more thing",
-  secretMessage: "I love you, Bubul, today and every day.",
+  secretMessage: "I love you, Bibup, today and every day.",
   /** Tapping the generator button below shows a random line from this list. */
   sweetLines: [
     "You're my favorite notification.",
-    "Distance is just a math problem, my feelings for you aren't.",
-    "If missing you was a sport, I'd have a trophy by now.",
-    "You make ordinary Tuesdays feel like something.",
-    "I'd cross time zones just to hear you laugh.",
+    "Jarak hanyalah angka, cinta kita gabisa diukur",
+    "You make ordinary days feel like something.",
     "You're the best part of my day, every single day.",
     "Home isn't a place, it's wherever you are.",
-    "Still not tired of you. Never will be.",
+    "Selamanya sampai maut memisahkan",
   ] as string[],
 
   // --- Background music ---
@@ -171,8 +229,8 @@ export const content = {
   // the audio file itself, not a YouTube/Spotify/Apple Music page. A page
   // link (like music.youtube.com/watch?v=...) will not play; the <audio>
   // tag can only stream an actual .mp3/.ogg/.wav file.
-  songUrl: "/music/about-you.mp3" as string,
-  songTitle: "About You by The 1975",
+  songUrl: "/music/mari berceritamp3" as string,
+  songTitle: "Mari Bercerita (feat. Ichamalia)",
 };
 
 export type Content = typeof content;
